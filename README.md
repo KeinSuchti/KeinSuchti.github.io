@@ -73,7 +73,7 @@ Bucket **battle-music** hochladen und die Dateinamen beibehalten. Die vier gemei
 - Duellstart: `stronghold-duel-start-1-v1.mp3` bis `stronghold-duel-start-5-v1.mp3`
 - Niederlage: `stronghold-duel-defeat-1-v1.mp3`, `stronghold-duel-defeat-2-v1.mp3`
 - Sieg ohne erlittenen Schaden: `stronghold-duel-defeat-no-damage-v1.mp3`
-- Schaden über 4000, 2000–3999, 501–999 und unter 500: `stronghold-damage-over-4000-v1.mp3`,
+- Schaden ab 4000, 2000–3999, 501–999 und unter 500: `stronghold-damage-over-4000-v1.mp3`,
   `stronghold-damage-2000-3999-v1.mp3`, `stronghold-damage-501-999-v1.mp3` und
   `stronghold-damage-under-500-v1.mp3`
 - Lebenspunkte fallen auf 501–999 oder 1–499: `stronghold-life-points-501-999-v1.mp3` und

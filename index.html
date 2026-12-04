@@ -8385,16 +8385,19 @@ function getDuelLifePointSoundObjects(previousLifePoints, nextLifePoints) {
   }
   const sounds = [];
   const damage = previousLifePoints - nextLifePoints;
-  if (damage > 4000) sounds.push(STRONGHOLD_SOUND_OBJECTS.damageOver4000);
-  else if (damage >= 2000 && damage <= 3999) sounds.push(STRONGHOLD_SOUND_OBJECTS.damage2000To3999);
-  else if (damage > 500 && damage < 1000) sounds.push(STRONGHOLD_SOUND_OBJECTS.damage501To999);
-  else if (damage > 0 && damage < 500) sounds.push(STRONGHOLD_SOUND_OBJECTS.damageUnder500);
+  let damageSound = null;
+  if (damage >= 4000) damageSound = STRONGHOLD_SOUND_OBJECTS.damageOver4000;
+  else if (damage >= 2000 && damage <= 3999) damageSound = STRONGHOLD_SOUND_OBJECTS.damage2000To3999;
+  else if (damage > 500 && damage < 1000) damageSound = STRONGHOLD_SOUND_OBJECTS.damage501To999;
+  else if (damage > 0 && damage < 500) damageSound = STRONGHOLD_SOUND_OBJECTS.damageUnder500;
+  let lifePointsSound = null;
   if (nextLifePoints < previousLifePoints && previousLifePoints >= 1000 && nextLifePoints < 1000 && nextLifePoints > 500) {
-    sounds.push(STRONGHOLD_SOUND_OBJECTS.lifePoints501To999);
+    lifePointsSound = STRONGHOLD_SOUND_OBJECTS.lifePoints501To999;
+  } else if (nextLifePoints < previousLifePoints && previousLifePoints >= 500 && nextLifePoints > 0 && nextLifePoints < 500) {
+    lifePointsSound = STRONGHOLD_SOUND_OBJECTS.lifePoints1To499;
   }
-  if (nextLifePoints < previousLifePoints && previousLifePoints >= 500 && nextLifePoints > 0 && nextLifePoints < 500) {
-    sounds.push(STRONGHOLD_SOUND_OBJECTS.lifePoints1To499);
-  }
+  if (damageSound) sounds.push(damageSound);
+  if (lifePointsSound) sounds.push(lifePointsSound);
   return sounds.length ? sounds : [DUEL_SOUND_OBJECTS.duelLifePointAudio];
 }
 function playDuelLifePointSound(previousLifePoints, nextLifePoints) {
