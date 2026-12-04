@@ -5058,7 +5058,7 @@ html.duel-open, html.duel-open body { overflow:hidden; }
 
   .duel-history { gap:0; margin:0; padding-top:6px; }
   .duel-history-toggle { display:flex; align-items:center; justify-content:space-between; min-height:36px; padding:0 2px; cursor:pointer; pointer-events:auto; touch-action:manipulation; }
-  .duel-history-toggle { gap:6px; letter-spacing:.04em; min-width:0; text-align:left; }
+  .duel-history-toggle { gap:4px; font-size:9px; letter-spacing:0; min-width:0; text-align:left; }
   .duel-history-toggle::after { content:"▾"; flex:0 0 auto; font-size:13px; transition:transform var(--ease); }
   .duel-history.is-open .duel-history-toggle::after { transform:rotate(180deg); }
   .duel-history-list { display:none; max-height:132px; overflow-y:auto; overscroll-behavior:contain; padding:4px 2px 2px; }
@@ -6944,7 +6944,7 @@ const STRONGHOLD_SOUND_OBJECTS = {
   defeatNoDamage: "stronghold-duel-defeat-no-damage-v1.mp3",
   damageOver4000: "stronghold-damage-over-4000-v1.mp3",
   damage2000To3999: "stronghold-damage-2000-3999-v1.mp3",
-  damage501To999: "stronghold-damage-501-999-v1.mp3",
+  damage501To1000: "stronghold-damage-501-999-v1.mp3",
   damageUnder500: "stronghold-damage-under-500-v1.mp3",
   lifePoints501To999: "stronghold-life-points-501-999-v1.mp3",
   lifePoints1To499: "stronghold-life-points-1-499-v1.mp3"
@@ -8484,8 +8484,8 @@ function getDuelLifePointSoundObjects(previousLifePoints, nextLifePoints) {
   let damageSound = null;
   if (damage >= 4000) damageSound = STRONGHOLD_SOUND_OBJECTS.damageOver4000;
   else if (damage >= 2000 && damage <= 3999) damageSound = STRONGHOLD_SOUND_OBJECTS.damage2000To3999;
-  else if (damage > 500 && damage < 1000) damageSound = STRONGHOLD_SOUND_OBJECTS.damage501To999;
-  else if (damage > 0 && damage < 500) damageSound = STRONGHOLD_SOUND_OBJECTS.damageUnder500;
+  else if (damage > 500 && damage <= 1000) damageSound = STRONGHOLD_SOUND_OBJECTS.damage501To1000;
+  else if (damage > 0 && damage <= 500) damageSound = STRONGHOLD_SOUND_OBJECTS.damageUnder500;
   let lifePointsSound = null;
   if (nextLifePoints < previousLifePoints && previousLifePoints >= 1000 && nextLifePoints < 1000 && nextLifePoints > 500) {
     lifePointsSound = STRONGHOLD_SOUND_OBJECTS.lifePoints501To999;
