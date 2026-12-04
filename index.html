@@ -8304,7 +8304,14 @@ function applyYugiohCalculator() {
 let duelUndoStack = [], duelWakeLock = null, duelBannerTimer = null, duelLifePointSoundRun = 0;
 let duelLifePointPlaybackCancel = null;
 let duelMusicResumeAfterSound = false, duelMusicEnabled = true;
-const duelRnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+const duelRnd = n => {
+  const range = 0x100000000;
+  if (!Number.isInteger(n) || n < 1 || n > range) throw new RangeError("Die Obergrenze für die Duell-Zufallsauswahl muss eine positive Ganzzahl sein.");
+  const limit = Math.floor(range / n) * n;
+  const value = new Uint32Array(1);
+  do { crypto.getRandomValues(value); } while (value[0] >= limit);
+  return value[0] % n;
+};
 function updateDuelMusicToggle() {
   const button = document.getElementById("duelMusicToggle");
   const defaultIcon = button.querySelector(".duel-icon-default");
@@ -8332,8 +8339,19 @@ function toggleDuelBackgroundMusic() {
   }
   updateDuelMusicToggle();
 }
-function setRandomDuelTheme() {
+const DUEL_THEME_BALANCE_KEY = "yugiohDuelThemeBalanceNext";
+function getBalancedDuelTheme() {
+  const nextTheme = localStorage.getItem(DUEL_THEME_BALANCE_KEY);
+  if (nextTheme === "yugioh" || nextTheme === "stronghold") {
+    localStorage.removeItem(DUEL_THEME_BALANCE_KEY);
+    return nextTheme;
+  }
   const theme = duelRnd(2) === 0 ? "yugioh" : "stronghold";
+  localStorage.setItem(DUEL_THEME_BALANCE_KEY, theme === "yugioh" ? "stronghold" : "yugioh");
+  return theme;
+}
+function setRandomDuelTheme() {
+  const theme = getBalancedDuelTheme();
   yugiohDuelOverlay.dataset.theme = theme;
   yugiohCalculatorOverlay.dataset.theme = theme;
   document.getElementById("duelFxOverlay").dataset.theme = theme;
