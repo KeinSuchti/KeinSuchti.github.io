@@ -5343,6 +5343,11 @@ button.yugioh-image-placeholder:hover{border-color:rgba(101,226,215,.7);color:#d
 @media(max-width:900px){.duel-topbar{flex-wrap:nowrap}.duel-box h3{white-space:nowrap}.duel-tools button span{display:none}.duel-tools button{min-width:40px;padding:0 6px}.duel-tools{gap:4px}}
 @media(max-width:900px){.duel-theme-label{display:none}}
 @media(max-width:900px){.duel-arena[data-count="2"] .duel-quick,.duel-arena[data-count="3"] .duel-quick,.duel-arena[data-count="4"] .duel-quick,.duel-arena[data-count="5"] .duel-quick,.duel-arena[data-count="6"] .duel-quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.duel-title-icon{display:inline-block;width:1em;height:1em;vertical-align:-.12em}
+.duel-title-short{display:none}
+.duel-icon-stronghold{display:none}
+.duel-tools button .duel-icon-default{display:inline;font-size:inherit;line-height:1}
+.duel-tool-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* ===== Battle Arena: Team-Setup ===== */
 .duel-setup-overlay{display:none;position:fixed;inset:0;z-index:10060;align-items:center;justify-content:center;padding:14px;background:rgba(3,8,20,.82);backdrop-filter:blur(4px)}
 .duel-setup-box{width:min(520px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;padding:18px;border-radius:18px;border:1px solid rgba(125,158,224,.34);background:#0e1c34;color:#e6efff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -5457,41 +5462,112 @@ body.color-vision-mode .auth-error{color:#FFC94D!important}
 body.color-vision-mode .availability-day-details .day-ok{color:#8fd0f5}
 body.color-vision-mode .beer-grade-slider::-webkit-slider-runnable-track,body.color-vision-mode .beer-grade-slider::-moz-range-track{background:#56B4E9}
 body.color-vision-mode .ds-team-badge[data-team="2"]{--tc:var(--cv-t2)}
-/* ===== Battle Arena: zufällige Stronghold-Crusader-Optik ===== */
-#yugiohDuelOverlay[data-theme="stronghold"]{background:radial-gradient(ellipse at 50% 12%,rgba(146,111,51,.24),transparent 58%),rgba(12,11,8,.92)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-box{border-color:rgba(185,151,87,.66);background:linear-gradient(145deg,rgba(49,43,31,.98),rgba(22,25,20,.99));box-shadow:0 24px 70px rgba(0,0,0,.78),inset 0 0 0 3px rgba(137,106,58,.12),0 0 35px rgba(112,82,35,.24)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-box h3{color:#f1d89b;font-family:Georgia,"Times New Roman",serif;text-shadow:0 2px 3px #17120a}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-theme-label{color:#d8b96d}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-subtitle{color:#c1b18e}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card{border-color:rgba(155,126,72,.72);background:linear-gradient(145deg,rgba(65,57,39,.96),rgba(29,34,27,.98));box-shadow:inset 0 1px 0 rgba(255,235,174,.1),0 9px 22px rgba(0,0,0,.38)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card:not([data-team])::before{background:repeating-linear-gradient(135deg,rgba(190,157,92,.07) 0 3px,transparent 3px 8px),linear-gradient(110deg,rgba(116,84,38,.22),transparent 48%,rgba(155,132,80,.08))}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-name{color:#f0dfb8;font-family:Georgia,"Times New Roman",serif}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-deck-name{color:#c5b48c}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display{border-color:rgba(199,166,96,.58);background:radial-gradient(circle at 50% 42%,#596744 0%,#39472f 45%,#202c20 100%);box-shadow:inset 0 0 25px rgba(8,15,8,.7),inset 0 0 0 2px rgba(213,183,116,.1),0 8px 20px rgba(0,0,0,.35)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display::before{background:repeating-linear-gradient(0deg,rgba(240,219,168,.035) 0 1px,transparent 1px 5px);opacity:1;mix-blend-mode:normal}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display::after{background:linear-gradient(125deg,rgba(255,235,180,.12),transparent 38%,transparent 68%,rgba(193,158,90,.1))}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-number{color:#f1d88c;font-family:Georgia,"Times New Roman",serif;font-style:normal;-webkit-text-stroke:1.5px #292316;text-shadow:3px 4px 0 #292316,0 0 8px rgba(235,202,119,.35)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-low .duel-life-number{color:#ffd27b}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-life-display{background:radial-gradient(circle at 50% 48%,#59443b,#342722 62%,#211a17)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-life-number{color:#e6a18a;text-shadow:3px 4px 0 #211512}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-status{color:#d8c38f}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-status{color:#e6a18a}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-history{border-top-color:rgba(175,144,82,.4)}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-toggle,#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-entry strong{color:#dfc788}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-entry{color:#c3b796}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close{border-color:rgba(184,151,83,.62);background:rgba(75,63,40,.92)!important;color:#f0dfb8}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-banner{border-color:rgba(188,151,75,.62);background:rgba(71,61,40,.94);color:#f0dfb8}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-banner[data-kind="winner"]{border-color:#d6b264;background:linear-gradient(110deg,rgba(120,91,42,.72),rgba(73,71,42,.82));color:#fff0c4}
-#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button{border-color:rgba(175,144,82,.5);background:rgba(61,56,39,.94)!important;color:#f0dfb8}
-#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box{border-color:rgba(185,151,87,.66);background:linear-gradient(145deg,rgba(49,43,31,.98),rgba(22,25,20,.99))}
-#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box h4{color:#f1d89b;font-family:Georgia,"Times New Roman",serif}
-#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-display{border-color:rgba(199,166,96,.58);background:radial-gradient(circle at 50% 42%,#596744,#202c20);color:#f1d88c}
-#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-grid button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-actions button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button{border-color:rgba(175,144,82,.5);background:rgba(61,56,39,.94)!important;color:#f0dfb8}
-#duelFxOverlay[data-theme="stronghold"]{background:radial-gradient(ellipse at 50% 45%,rgba(116,91,48,.66),rgba(15,15,10,.96))}
-#duelFxOverlay[data-theme="stronghold"] .fx-tap{color:#d8c38f}
+/* ===== Battle Arena: Stronghold-Crusader-Sandstein ===== */
+#yugiohDuelOverlay[data-theme="stronghold"]{background:radial-gradient(ellipse at 50% 10%,rgba(171,132,78,.28),transparent 58%),rgba(28,26,21,.95)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box{position:relative;border:6px solid #393734;border-radius:5px;background:radial-gradient(ellipse at 12% 18%,rgba(136,82,47,.14),transparent 34%),radial-gradient(ellipse at 86% 76%,rgba(112,72,43,.12),transparent 40%),repeating-linear-gradient(3deg,rgba(87,61,44,.035) 0 1px,transparent 1px 5px),linear-gradient(145deg,#d4ad83 0%,#c99e76 50%,#b98c65 100%);box-shadow:0 24px 70px rgba(0,0,0,.72),0 0 0 1px #211e1b,inset 0 0 0 1px #a88d58,inset 0 0 0 5px rgba(64,57,48,.85),0 0 36px rgba(105,75,54,.22)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box::before{position:absolute;inset:8px;z-index:0;border:1px solid rgba(57,55,52,.78);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(168,142,86,.74);content:"";pointer-events:none}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box::after{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#8b713d 0 14px,transparent 14px) 5px 5px/18px 4px no-repeat,linear-gradient(180deg,#8b713d 0 14px,transparent 14px) 5px 5px/4px 18px no-repeat,linear-gradient(270deg,#8b713d 0 14px,transparent 14px) calc(100% - 5px) 5px/18px 4px no-repeat,linear-gradient(180deg,#8b713d 0 14px,transparent 14px) calc(100% - 9px) 5px/4px 18px no-repeat,linear-gradient(90deg,#8b713d 0 14px,transparent 14px) 5px calc(100% - 9px)/18px 4px no-repeat,linear-gradient(0deg,#8b713d 0 14px,transparent 14px) 5px calc(100% - 5px)/4px 18px no-repeat,linear-gradient(270deg,#8b713d 0 14px,transparent 14px) calc(100% - 5px) calc(100% - 9px)/18px 4px no-repeat,linear-gradient(0deg,#8b713d 0 14px,transparent 14px) calc(100% - 9px) calc(100% - 5px)/4px 18px no-repeat;content:"";filter:drop-shadow(0 1px 0 #211e1b);pointer-events:none}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box>*{position:relative;z-index:1}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-topbar{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(73,56,39,.48)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box h3{flex:1;color:#392a1b;font-family:Georgia,"Times New Roman",serif;text-align:left;text-shadow:0 1px 0 rgba(255,242,210,.72)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-title-icon.duel-icon-default,#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools .duel-icon-default,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close .duel-icon-default{display:none}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-title-icon.duel-icon-stronghold{display:inline-block;width:1.15em;height:1.15em;margin-right:3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools .duel-icon-stronghold,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close .duel-icon-stronghold{display:block}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-theme-label{color:#6b4d2e}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-subtitle{color:#55412d}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card{border:3px solid #393734;border-radius:4px;background:radial-gradient(ellipse at 12% 20%,rgba(136,82,47,.12),transparent 36%),radial-gradient(ellipse at 90% 84%,rgba(112,72,43,.09),transparent 38%),repeating-linear-gradient(2deg,rgba(85,59,44,.035) 0 1px,transparent 1px 5px),linear-gradient(145deg,#d2aa7f,#c3986f 58%,#b78a61);box-shadow:inset 0 1px 0 rgba(255,238,213,.78),inset 0 0 0 2px rgba(103,77,59,.28),0 7px 16px rgba(54,39,31,.3)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card:not([data-team])::before{background:repeating-linear-gradient(135deg,rgba(88,65,44,.06) 0 2px,transparent 2px 7px),radial-gradient(ellipse at 70% 20%,rgba(255,235,207,.2),transparent 42%),linear-gradient(110deg,rgba(255,238,213,.18),transparent 48%,rgba(99,72,53,.12))}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-name{color:#35251d;font-family:Georgia,"Times New Roman",serif;text-shadow:0 1px 0 rgba(255,239,216,.55)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-deck-name{color:#554034}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card[data-team] .duel-deck-name{color:var(--team)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display{border:2px solid #59483d;border-radius:3px;background:radial-gradient(ellipse at 13% 17%,rgba(255,235,207,.42),transparent 45%),repeating-linear-gradient(0deg,rgba(77,53,43,.05) 0 1px,transparent 1px 5px),linear-gradient(145deg,#d9b48c,#c89e78 58%,#b98c68);box-shadow:inset 0 0 0 3px rgba(255,239,214,.34),inset 0 0 28px rgba(93,67,50,.2),0 5px 12px rgba(61,44,35,.27)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display::before{inset:0;background:radial-gradient(ellipse at 82% 68%,rgba(113,76,55,.09),transparent 38%),repeating-linear-gradient(0deg,rgba(72,52,43,.035) 0 1px,transparent 1px 5px);opacity:1;mix-blend-mode:normal}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display::after{background:linear-gradient(125deg,rgba(255,250,231,.28),transparent 38%,transparent 68%,rgba(96,68,34,.11))}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display:hover,#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display:focus-visible{box-shadow:inset 0 0 0 3px rgba(255,247,221,.4),0 0 0 2px rgba(103,77,43,.42),0 8px 16px rgba(61,44,24,.32)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-number{color:#44321c;font-family:Georgia,"Times New Roman",serif;font-style:normal;-webkit-text-stroke:1px #f1e1bd;text-shadow:2px 3px 0 rgba(95,69,37,.38),0 1px 0 #fff1d2}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-low .duel-life-number{color:#8b3028}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-life-display{background:linear-gradient(145deg,#c7b49a,#9c8770 62%,#816c59)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-life-number{color:#702f25;text-shadow:2px 3px 0 rgba(79,48,37,.35)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-status{color:#465238}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-status{color:#792f24}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-history{border-top-color:rgba(73,56,39,.48)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-title,#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-toggle,#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-entry strong{color:#60482c}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-entry{color:#51402d}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close{border:2px solid #393734;border-radius:50%;background:radial-gradient(circle at 32% 24%,#e9dfc9 0%,#b9ad95 43%,#6e6a62 72%,#c9bba1 100%)!important;color:#352d26;box-shadow:inset 0 0 0 2px rgba(231,216,185,.62),inset 0 -3px 5px rgba(59,47,41,.3),0 2px 4px rgba(55,41,36,.38)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:nth-child(3){background:radial-gradient(circle at 32% 24%,#eed99e 0%,#c19a44 45%,#6d542d 74%,#d1b86d 100%)!important;color:#483419}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:nth-child(4){background:radial-gradient(circle at 32% 24%,#e8e4d8 0%,#b6b2a7 44%,#686966 74%,#cbc6b8 100%)!important;color:#38362f}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:nth-child(5){background:radial-gradient(circle at 32% 24%,#d6d5aa 0%,#92926e 45%,#545440 74%,#bdbb89 100%)!important;color:#303124}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:hover,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close:hover{border-color:#43382b;filter:brightness(1.06)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:focus-visible,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close:focus-visible{outline:2px solid #493726;outline-offset:2px}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button[aria-pressed="false"] .duel-sound-wave{opacity:.2}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-banner{border-color:#7e6545;border-radius:5px;background:linear-gradient(145deg,#e5d0a4,#c5a873);color:#44321e}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-banner[data-kind="winner"]{border-color:#5a332b;background:linear-gradient(110deg,#843e32,#682d26);color:#f3dfb8}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button{border:1px solid #806747;border-radius:5px;background:linear-gradient(145deg,#e4d0a5,#c5a875)!important;color:#45341f;box-shadow:inset 0 1px 0 rgba(255,247,222,.55),0 2px 3px rgba(66,48,28,.2)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button:nth-child(-n+3){color:#8b3028}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button:last-child{color:#465638}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button:focus-visible{outline:2px solid #4b3822;outline-offset:2px}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-actions button{border:1px solid #756044;border-radius:5px;background:linear-gradient(145deg,#e2cea2,#c4a572);color:#40301e;box-shadow:inset 0 1px 0 rgba(255,247,222,.6),0 2px 4px rgba(66,48,28,.2)}
+#yugiohCalculatorOverlay[data-theme="stronghold"]{background:radial-gradient(ellipse at 50% 10%,rgba(171,132,78,.28),transparent 58%),rgba(28,26,21,.95)}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box{position:relative;border:6px solid #393734;border-radius:5px;background:radial-gradient(ellipse at 12% 18%,rgba(136,82,47,.14),transparent 34%),repeating-linear-gradient(3deg,rgba(87,61,44,.035) 0 1px,transparent 1px 5px),linear-gradient(145deg,#d4ad83,#c99e76 55%,#b98c65);box-shadow:0 24px 70px rgba(0,0,0,.72),0 0 0 1px #211e1b,inset 0 0 0 1px #a88d58,inset 0 0 0 5px rgba(64,57,48,.85)}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box::before{position:absolute;inset:8px;z-index:0;border:1px solid rgba(57,55,52,.78);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(168,142,86,.74);content:"";pointer-events:none}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box::after{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#8b713d 0 14px,transparent 14px) 5px 5px/18px 4px no-repeat,linear-gradient(180deg,#8b713d 0 14px,transparent 14px) 5px 5px/4px 18px no-repeat,linear-gradient(270deg,#8b713d 0 14px,transparent 14px) calc(100% - 5px) 5px/18px 4px no-repeat,linear-gradient(180deg,#8b713d 0 14px,transparent 14px) calc(100% - 9px) 5px/4px 18px no-repeat,linear-gradient(90deg,#8b713d 0 14px,transparent 14px) 5px calc(100% - 9px)/18px 4px no-repeat,linear-gradient(0deg,#8b713d 0 14px,transparent 14px) 5px calc(100% - 5px)/4px 18px no-repeat,linear-gradient(270deg,#8b713d 0 14px,transparent 14px) calc(100% - 5px) calc(100% - 9px)/18px 4px no-repeat,linear-gradient(0deg,#8b713d 0 14px,transparent 14px) calc(100% - 9px) calc(100% - 5px)/4px 18px no-repeat;content:"";filter:drop-shadow(0 1px 0 #211e1b);pointer-events:none}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box>*{position:relative;z-index:1}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box h4{color:#392a1b;font-family:Georgia,"Times New Roman",serif}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-display{border:2px solid #59483d;border-radius:3px;background:radial-gradient(ellipse at 13% 17%,rgba(255,235,207,.42),transparent 45%),repeating-linear-gradient(0deg,rgba(77,53,43,.05) 0 1px,transparent 1px 5px),linear-gradient(145deg,#d9b48c,#c89e78 58%,#b98c68);color:#44321c;font-family:Georgia,"Times New Roman",serif;-webkit-text-stroke:0;text-shadow:1px 2px 0 rgba(95,69,55,.3)}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-grid button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-actions button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button{border:1px solid #6f5b4b;border-radius:3px;background:linear-gradient(145deg,#d6b38d,#c39772)!important;color:#40301e;box-shadow:inset 0 1px 0 rgba(255,240,217,.58),0 2px 3px rgba(66,48,37,.24)}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button:nth-child(-n+3){color:#8b3028}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button:last-child{color:#465638}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-actions .calculator-equals{background:linear-gradient(145deg,#657147,#465435)!important;color:#f4e4c4}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-actions .calculator-reset{background:linear-gradient(145deg,#91483a,#6d3028)!important;color:#f4e4c4}
+#duelFxOverlay[data-theme="stronghold"]{background:radial-gradient(ellipse at 50% 45%,rgba(170,132,79,.78),rgba(28,26,21,.96))}
+#duelFxOverlay[data-theme="stronghold"] .fx-tap{color:#f0dfbd}
+@media(max-width:600px){
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-topbar{gap:2px}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-box h3{min-width:0;font-size:15px;letter-spacing:0}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-title-long{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-title-short{display:inline}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-tools{flex:0 0 auto;gap:2px}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button{width:34px;min-width:34px;height:38px;padding:0;flex:0 0 34px}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-tool-icon{width:18px;height:18px}
+  #yugiohDuelOverlay[data-theme="stronghold"] .duel-close{width:34px;height:38px;flex-basis:34px}
+}
 body.color-vision-mode #yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-life-display{background:#1a2230}
 body.color-vision-mode #yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-life-number{color:#c4cdd8;text-shadow:none;text-decoration:line-through}
 body.color-vision-mode #yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-defeated .duel-status{color:#c4cdd8}
+body.color-vision-mode #yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card.is-low .duel-life-number{color:var(--cv-h)}
+/* ===== Stronghold: Skirmisher-Kartenoptik ===== */
+#yugiohDuelOverlay[data-theme="stronghold"],#yugiohCalculatorOverlay[data-theme="stronghold"]{--sh-paper-light:#d0ae8d;--sh-paper:#c19c7e;--sh-paper-dark:#b08060;--sh-frame:#302e2f;--sh-frame-edge:#1f1c1b;--sh-wood:#706040;--sh-brass:#a08060;--sh-ink:#3b2b20}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box{border:5px solid var(--sh-frame);border-radius:4px;background:radial-gradient(ellipse at 18% 24%,rgba(112,80,54,.12),transparent 32%),radial-gradient(ellipse at 82% 78%,rgba(76,49,31,.1),transparent 38%),repeating-linear-gradient(0deg,rgba(70,49,33,.04) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,232,200,.035) 0 1px,transparent 1px 6px),linear-gradient(145deg,var(--sh-paper-light) 0%,var(--sh-paper) 54%,var(--sh-paper-dark) 100%);box-shadow:0 24px 70px rgba(0,0,0,.72),0 0 0 1px var(--sh-frame-edge),inset 0 0 0 1px var(--sh-brass),inset 0 0 0 3px var(--sh-wood),inset 0 0 0 5px var(--sh-frame)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box::before,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box::before{inset:8px;border-color:rgba(112,96,64,.9);box-shadow:inset 0 0 0 1px rgba(160,128,96,.75)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box::after,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box::after{background:linear-gradient(90deg,var(--sh-wood) 0 2px,transparent 2px) 5px 5px/18px 4px no-repeat,linear-gradient(180deg,var(--sh-wood) 0 2px,transparent 2px) 5px 5px/4px 18px no-repeat,linear-gradient(270deg,var(--sh-wood) 0 2px,transparent 2px) calc(100% - 5px) 5px/18px 4px no-repeat,linear-gradient(180deg,var(--sh-wood) 0 2px,transparent 2px) calc(100% - 9px) 5px/4px 18px no-repeat,linear-gradient(90deg,var(--sh-wood) 0 2px,transparent 2px) 5px calc(100% - 9px)/18px 4px no-repeat,linear-gradient(0deg,var(--sh-wood) 0 2px,transparent 2px) 5px calc(100% - 5px)/4px 18px no-repeat,linear-gradient(270deg,var(--sh-wood) 0 2px,transparent 2px) calc(100% - 5px) calc(100% - 9px)/18px 4px no-repeat,linear-gradient(0deg,var(--sh-wood) 0 2px,transparent 2px) calc(100% - 9px) calc(100% - 5px)/4px 18px no-repeat;filter:drop-shadow(0 1px 0 var(--sh-frame-edge))}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-topbar{padding:7px 8px 10px;margin-bottom:14px;border:1px solid var(--sh-wood);border-radius:3px;background:linear-gradient(180deg,rgba(208,176,144,.72),rgba(176,128,96,.22));box-shadow:inset 0 0 0 1px rgba(160,128,96,.55),0 1px 0 rgba(48,41,32,.28)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box h3{color:var(--sh-ink);font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgba(240,219,186,.8)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-theme-label{color:#665034}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-subtitle{color:#58432f}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card{border:3px solid var(--sh-frame);border-radius:3px;background:radial-gradient(ellipse at 16% 18%,rgba(255,229,191,.22),transparent 38%),radial-gradient(ellipse at 84% 82%,rgba(91,59,37,.11),transparent 42%),repeating-linear-gradient(0deg,rgba(70,49,33,.045) 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--sh-paper-light),var(--sh-paper) 58%,var(--sh-paper-dark));box-shadow:inset 0 0 0 1px var(--sh-brass),inset 0 0 0 3px var(--sh-wood),0 6px 14px rgba(47,35,25,.32)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card:not([data-team])::before{background:repeating-linear-gradient(0deg,rgba(70,49,33,.04) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,235,207,.04) 0 1px,transparent 1px 7px),radial-gradient(ellipse at 70% 20%,rgba(255,235,207,.18),transparent 42%);opacity:.9}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-name{color:var(--sh-ink);text-shadow:0 1px 0 rgba(240,219,186,.7)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-deck-name,#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-entry{color:#59432e}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display{border:3px solid #55412e;border-radius:3px;background:repeating-linear-gradient(0deg,rgba(70,49,33,.04) 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--sh-paper-light),var(--sh-paper) 60%,var(--sh-paper-dark));box-shadow:inset 0 0 0 1px var(--sh-brass),inset 0 0 0 3px var(--sh-wood),inset 0 0 22px rgba(65,44,28,.16),0 4px 9px rgba(48,35,25,.24)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display::before{background:repeating-linear-gradient(0deg,rgba(70,49,33,.035) 0 1px,transparent 1px 4px);opacity:1}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-number{color:var(--sh-ink);-webkit-text-stroke:1px #ead8b8;text-shadow:2px 3px 0 rgba(70,49,33,.34),0 1px 0 #f4e5c8}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-history{border-top:2px solid var(--sh-wood)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-title,#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-toggle,#yugiohDuelOverlay[data-theme="stronghold"] .duel-history-entry strong{color:#55412d}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-box::before,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box::before{background-image:url("assets/stronghold-paper-texture.png");background-size:252px 522px;background-repeat:repeat}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-topbar{background-image:url("assets/stronghold-paper-texture.png"),linear-gradient(180deg,rgba(208,176,144,.72),rgba(176,128,96,.22));background-size:210px 435px,auto;background-repeat:repeat,no-repeat}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-life-display::before{background-image:url("assets/stronghold-paper-texture.png");background-size:140px 290px;background-repeat:repeat;opacity:.72}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button,#yugiohDuelOverlay[data-theme="stronghold"] .duel-close{border-color:var(--sh-frame);background:radial-gradient(circle at 32% 24%,#dfc99b 0%,#b19768 43%,#706040 74%,#c0a080 100%)!important;color:var(--sh-ink);box-shadow:inset 0 0 0 2px rgba(208,176,144,.72),inset 0 -3px 5px rgba(48,41,32,.3),0 2px 4px rgba(48,35,25,.4)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:nth-child(3){background:radial-gradient(circle at 32% 24%,#e0c989 0%,#b58e44 45%,#706040 74%,#c0a080 100%)!important}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:nth-child(4){background:radial-gradient(circle at 32% 24%,#e4dfcf 0%,#b5a990 45%,#706040 74%,#c0a080 100%)!important}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-tools button:nth-child(5){background:radial-gradient(circle at 32% 24%,#d1d0a6 0%,#92926e 45%,#60573b 74%,#c0a080 100%)!important}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button,#yugiohDuelOverlay[data-theme="stronghold"] .duel-actions button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-grid button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-actions button,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button{border:1px solid #706040;border-radius:3px;background:linear-gradient(145deg,#d0b090,#c0a080 58%,#b08060)!important;color:var(--sh-ink);box-shadow:inset 0 1px 0 rgba(240,219,186,.55),inset 0 0 0 1px rgba(160,128,96,.35),0 2px 3px rgba(48,35,25,.24)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button:nth-child(-n+3),#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button:nth-child(-n+3){color:#78392d}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-quick button:last-child,#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-quick button:last-child{color:#485237}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-box h4{color:var(--sh-ink);font-family:Georgia,"Times New Roman",serif;text-transform:uppercase;letter-spacing:.06em}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-display{border:2px solid #55412e;border-radius:3px;background:repeating-linear-gradient(0deg,rgba(70,49,33,.04) 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--sh-paper-light),var(--sh-paper) 60%,var(--sh-paper-dark));color:var(--sh-ink);box-shadow:inset 0 0 0 2px var(--sh-brass),inset 0 0 18px rgba(65,44,28,.16)}
+#yugiohDuelOverlay[data-theme="stronghold"] .duel-player-card{background-image:url("assets/stronghold-paper-texture.png"),linear-gradient(145deg,var(--sh-paper-light),var(--sh-paper) 58%,var(--sh-paper-dark));background-size:180px 372px,auto;background-repeat:repeat,no-repeat}
+#yugiohCalculatorOverlay[data-theme="stronghold"] .calculator-display{background-image:url("assets/stronghold-paper-texture.png"),repeating-linear-gradient(0deg,rgba(70,49,33,.04) 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--sh-paper-light),var(--sh-paper) 60%,var(--sh-paper-dark));background-size:160px 330px,auto,auto;background-repeat:repeat,repeat,no-repeat}
+@media(max-width:600px){#yugiohDuelOverlay[data-theme="stronghold"] .duel-box h3{font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap}#yugiohDuelOverlay[data-theme="stronghold"] .duel-title-icon.duel-icon-stronghold{width:.9em;height:.9em;margin-right:2px}}
 /* ===== Yu-Gi-Oh!: Löschen nur in der Bearbeitungsansicht ===== */
 .edit-box .edit-delete-button{display:block;width:100%;margin:10px 0 0;min-height:46px;border:1px solid #ff7b7b;border-radius:12px;background:#d62f2f;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(214,47,47,.28)}
 .edit-box .edit-delete-button:hover{background:#e63b3b}
@@ -6783,15 +6859,15 @@ body.app-scene .skip-link:focus{left:12px}
 <div id="yugiohDuelOverlay" class="duel-overlay" role="dialog" aria-modal="true" aria-labelledby="yugiohDuelTitle" onclick="closeYugiohDuelOnOverlay(event)">
   <div class="duel-box">
     <div class="duel-topbar">
-      <h3 id="yugiohDuelTitle">⚔️ Battle Arena <span id="duelThemeLabel" class="duel-theme-label" aria-live="polite"></span></h3>
+      <h3 id="yugiohDuelTitle"><span class="duel-title-icon duel-icon-default" aria-hidden="true">⚔️</span><svg class="duel-title-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l3-3 3 3V6l3-3 3 3v3l3-3 3 3v12H3Z"/><path d="M9 21v-6h6v6M6 12h1m10 0h1"/></svg> <span class="duel-title-long">Battle Arena</span><span class="duel-title-short" aria-hidden="true">Arena</span> <span id="duelThemeLabel" class="duel-theme-label" aria-live="polite"></span></h3>
       <div class="duel-tools" role="toolbar" aria-label="Arena-Werkzeuge">
-        <button type="button" id="duelMusicToggle" onclick="toggleDuelBackgroundMusic()" aria-label="Battle-Arena-Musik ausschalten" aria-pressed="true" title="Musik ausschalten">🔊</button>
-        <button type="button" onclick="duelUndo()" aria-label="Letzte Änderung rückgängig" title="Rückgängig">↶</button>
-        <button type="button" onclick="duelCoin()" aria-label="Münzwurf" title="Münzwurf">🪙</button>
-        <button type="button" onclick="duelDice()" aria-label="Würfeln" title="Würfel">🎲</button>
-        <button type="button" onclick="duelRematch()" aria-label="Neustart mit 8000 LP" title="Neustart">↻</button>
+        <button type="button" id="duelMusicToggle" onclick="toggleDuelBackgroundMusic()" aria-label="Battle-Arena-Musik ausschalten" aria-pressed="true" title="Musik ausschalten"><span class="duel-icon-default" aria-hidden="true">🔊</span><svg class="duel-tool-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="duel-sound-wave" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button>
+        <button type="button" onclick="duelUndo()" aria-label="Letzte Änderung rückgängig" title="Rückgängig"><span class="duel-icon-default" aria-hidden="true">↶</span><svg class="duel-tool-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9a6 6 0 0 1 0 12h-2M4 8l5-5M4 8l5 5"/></svg></button>
+        <button type="button" onclick="duelCoin()" aria-label="Münzwurf" title="Münzwurf"><span class="duel-icon-default" aria-hidden="true">🪙</span><svg class="duel-tool-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18h12M7 17V9l2-2 3 2 3-2 2 2v8M10 17v-4h4v4"/></svg></button>
+        <button type="button" onclick="duelDice()" aria-label="Würfeln" title="Würfel"><span class="duel-icon-default" aria-hidden="true">🎲</span><svg class="duel-tool-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"/><path d="m3.5 8.5 8.5 5 8.5-5M12 13.5V21"/><circle cx="8" cy="8" r=".8"/><circle cx="16" cy="8" r=".8"/><circle cx="12" cy="16.5" r=".8"/></svg></button>
+        <button type="button" onclick="duelRematch()" aria-label="Neustart mit 8000 LP" title="Neustart"><span class="duel-icon-default" aria-hidden="true">↻</span><svg class="duel-tool-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.5-3"/></svg></button>
       </div>
-      <button type="button" class="duel-close" onclick="closeYugiohDuel()" aria-label="Arena schließen">✕</button>
+      <button type="button" class="duel-close" onclick="closeYugiohDuel()" aria-label="Arena schließen"><span class="duel-icon-default" aria-hidden="true">✕</span><svg class="duel-tool-icon duel-icon-stronghold" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div id="duelBanner" class="duel-banner" role="status" aria-live="polite" hidden></div>
     <p id="duelThemeSubtitle" class="duel-subtitle">Die zuvor zugeteilten Spieler treten gegeneinander an.</p>
@@ -8228,10 +8304,19 @@ function applyYugiohCalculator() {
 let duelUndoStack = [], duelWakeLock = null, duelBannerTimer = null, duelLifePointSoundRun = 0;
 let duelLifePointPlaybackCancel = null;
 let duelMusicResumeAfterSound = false, duelMusicEnabled = true;
-const duelRnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+const duelRnd = n => {
+  const range = 0x100000000;
+  if (!Number.isInteger(n) || n < 1 || n > range) throw new RangeError("Die Obergrenze für die Duell-Zufallsauswahl muss eine positive Ganzzahl sein.");
+  const limit = Math.floor(range / n) * n;
+  const value = new Uint32Array(1);
+  do { crypto.getRandomValues(value); } while (value[0] >= limit);
+  return value[0] % n;
+};
 function updateDuelMusicToggle() {
   const button = document.getElementById("duelMusicToggle");
-  button.textContent = duelMusicEnabled ? "🔊" : "🔇";
+  const defaultIcon = button.querySelector(".duel-icon-default");
+  if (defaultIcon) defaultIcon.textContent = duelMusicEnabled ? "🔊" : "🔇";
+  else button.textContent = duelMusicEnabled ? "🔊" : "🔇";
   button.setAttribute("aria-label", duelMusicEnabled ? "Battle-Arena-Musik ausschalten" : "Battle-Arena-Musik einschalten");
   button.setAttribute("title", duelMusicEnabled ? "Musik ausschalten" : "Musik einschalten");
   button.setAttribute("aria-pressed", String(duelMusicEnabled));
@@ -8254,8 +8339,19 @@ function toggleDuelBackgroundMusic() {
   }
   updateDuelMusicToggle();
 }
-function setRandomDuelTheme() {
+const DUEL_THEME_BALANCE_KEY = "yugiohDuelThemeBalanceNext";
+function getBalancedDuelTheme() {
+  const nextTheme = localStorage.getItem(DUEL_THEME_BALANCE_KEY);
+  if (nextTheme === "yugioh" || nextTheme === "stronghold") {
+    localStorage.removeItem(DUEL_THEME_BALANCE_KEY);
+    return nextTheme;
+  }
   const theme = duelRnd(2) === 0 ? "yugioh" : "stronghold";
+  localStorage.setItem(DUEL_THEME_BALANCE_KEY, theme === "yugioh" ? "stronghold" : "yugioh");
+  return theme;
+}
+function setRandomDuelTheme() {
+  const theme = getBalancedDuelTheme();
   yugiohDuelOverlay.dataset.theme = theme;
   yugiohCalculatorOverlay.dataset.theme = theme;
   document.getElementById("duelFxOverlay").dataset.theme = theme;
@@ -8385,16 +8481,19 @@ function getDuelLifePointSoundObjects(previousLifePoints, nextLifePoints) {
   }
   const sounds = [];
   const damage = previousLifePoints - nextLifePoints;
-  if (damage > 4000) sounds.push(STRONGHOLD_SOUND_OBJECTS.damageOver4000);
-  else if (damage >= 2000 && damage <= 3999) sounds.push(STRONGHOLD_SOUND_OBJECTS.damage2000To3999);
-  else if (damage > 500 && damage < 1000) sounds.push(STRONGHOLD_SOUND_OBJECTS.damage501To999);
-  else if (damage > 0 && damage < 500) sounds.push(STRONGHOLD_SOUND_OBJECTS.damageUnder500);
+  let damageSound = null;
+  if (damage >= 4000) damageSound = STRONGHOLD_SOUND_OBJECTS.damageOver4000;
+  else if (damage >= 2000 && damage <= 3999) damageSound = STRONGHOLD_SOUND_OBJECTS.damage2000To3999;
+  else if (damage > 500 && damage < 1000) damageSound = STRONGHOLD_SOUND_OBJECTS.damage501To999;
+  else if (damage > 0 && damage < 500) damageSound = STRONGHOLD_SOUND_OBJECTS.damageUnder500;
+  let lifePointsSound = null;
   if (nextLifePoints < previousLifePoints && previousLifePoints >= 1000 && nextLifePoints < 1000 && nextLifePoints > 500) {
-    sounds.push(STRONGHOLD_SOUND_OBJECTS.lifePoints501To999);
+    lifePointsSound = STRONGHOLD_SOUND_OBJECTS.lifePoints501To999;
+  } else if (nextLifePoints < previousLifePoints && previousLifePoints >= 500 && nextLifePoints > 0 && nextLifePoints < 500) {
+    lifePointsSound = STRONGHOLD_SOUND_OBJECTS.lifePoints1To499;
   }
-  if (nextLifePoints < previousLifePoints && previousLifePoints >= 500 && nextLifePoints > 0 && nextLifePoints < 500) {
-    sounds.push(STRONGHOLD_SOUND_OBJECTS.lifePoints1To499);
-  }
+  if (damageSound) sounds.push(damageSound);
+  if (lifePointsSound) sounds.push(lifePointsSound);
   return sounds.length ? sounds : [DUEL_SOUND_OBJECTS.duelLifePointAudio];
 }
 function playDuelLifePointSound(previousLifePoints, nextLifePoints) {
