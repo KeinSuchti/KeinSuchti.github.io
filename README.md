@@ -63,6 +63,40 @@ Niederlage. Bei der zufälligen Deck-Zuteilung sinkt die Ziehungswahrscheinlichk
 gespeicherten Siege und Niederlagen (Gewicht: `1 / (1 + Duelle)`); innerhalb einer Zuteilung wird kein
 Deck doppelt gezogen.
 
+Für die Battle-Arena-Audios zuerst
+[`supabase/setup_battle_music_storage.sql`](supabase/setup_battle_music_storage.sql)
+im Supabase SQL Editor ausführen. Anschließend die MP3-Dateien aus `.supabase-assets` in den
+Bucket **battle-music** hochladen und die Dateinamen beibehalten. Die vier gemeinsamen Dateien sind:
+`stronghold-crusader-v1.mp3`, `duel-start-v1.mp3`, `duel-defeat-v1.mp3` und
+`duel-life-points-v1.mp3`. Für Stronghold kommen diese Sounds hinzu:
+
+- Duellstart: `stronghold-duel-start-1-v1.mp3` bis `stronghold-duel-start-5-v1.mp3`
+- Niederlage: `stronghold-duel-defeat-1-v1.mp3`, `stronghold-duel-defeat-2-v1.mp3`
+- Sieg ohne erlittenen Schaden: `stronghold-duel-defeat-no-damage-v1.mp3`
+- Schaden über 4000, 2000–3999, 501–999 und unter 500: `stronghold-damage-over-4000-v1.mp3`,
+  `stronghold-damage-2000-3999-v1.mp3`, `stronghold-damage-501-999-v1.mp3` und
+  `stronghold-damage-under-500-v1.mp3`
+- Lebenspunkte fallen auf 501–999 oder 1–499: `stronghold-life-points-501-999-v1.mp3` und
+  `stronghold-life-points-1-499-v1.mp3`
+
+Die Stronghold-Start- und regulären Niederlagensounds werden zufällig ausgewählt. Wenn ein Treffer
+gleichzeitig eine Schadens- und Lebenspunkteschwelle auslöst, werden beide passenden Sounds
+nacheinander abgespielt. Der Spezial-Niederlagensound wird verwendet, wenn der Gewinner während
+des Duells keinen Schaden erhalten hat. Der Bucket ist öffentlich lesbar, damit die Sounds über Supabase
+Storage/CDN ausgeliefert werden können; anonyme Uploads werden nicht freigegeben. Beim CLI-Upload
+`--cache-control "max-age=31536000"` setzen. Versionierte Dateinamen ermöglichen bei späteren
+Änderungen einen neuen Cache-Key.
+
+Beispiel für einen Upload aus PowerShell:
+
+```powershell
+supabase storage cp --experimental --remote --cache-control "max-age=31536000" --content-type audio/mpeg .supabase-assets\duel-start-v1.mp3 ss:///battle-music/duel-start-v1.mp3
+```
+
+Die Audiodateien werden mit 96 kbit/s komprimiert und nicht in Postgres oder im Git-Repository
+gespeichert. Die Seite weist ihnen erst beim Start der Arena eine Storage-URL zu; einzelne Effekte
+werden erst bei der Wiedergabe geladen. Ein normaler Seitenaufruf lädt daher keine Battle-Arena-Audios.
+
 Für Registrierungslinks, Nutzernamen-Login, Kontoverwaltung und Rollenverwaltung zuerst
 [`supabase-account-setup.sql`](supabase-account-setup.sql) vollständig im Supabase SQL Editor ausführen.
 Falls das Kontoschema bereits eingerichtet wurde, führe das aktualisierte SQL-Script erneut aus,
