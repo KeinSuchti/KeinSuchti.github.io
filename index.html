@@ -7019,7 +7019,10 @@ const supabaseClient = supabase.createClient(
 );
 
 const DUEL_MUSIC_BUCKET = "battle-music";
-const DUEL_MUSIC_OBJECT = "stronghold-crusader-v1.mp3";
+const DUEL_THEME_MUSIC_OBJECTS = {
+  yugioh: "yugioh-duel-background-v1.mp3",
+  stronghold: "stronghold-crusader-v1.mp3"
+};
 const DUEL_SOUND_OBJECTS = {
   duelStartAudio: "duel-start-v1.mp3",
   duelDefeatAudio: "duel-defeat-v1.mp3",
@@ -8515,6 +8518,9 @@ function updateDuelMusicToggle() {
   button.setAttribute("title", duelMusicEnabled ? "Musik ausschalten" : "Musik einschalten");
   button.setAttribute("aria-pressed", String(duelMusicEnabled));
 }
+function getDuelThemeMusicObject() {
+  return DUEL_THEME_MUSIC_OBJECTS[yugiohDuelOverlay.dataset.theme] || DUEL_THEME_MUSIC_OBJECTS.yugioh;
+}
 function toggleDuelBackgroundMusic() {
   duelMusicEnabled = !duelMusicEnabled;
   const music = document.getElementById("duelBackgroundAudio");
@@ -8527,6 +8533,7 @@ function toggleDuelBackgroundMusic() {
     );
     duelMusicResumeAfterSound = anotherSoundIsPlaying;
     if (!anotherSoundIsPlaying) {
+      setDuelAudioStorageSource(music, getDuelThemeMusicObject());
       music.volume = 0.3;
       void music.play().catch(error => console.warn("Battle-Arena-Hintergrundmusik konnte nicht abgespielt werden:", error));
     }
@@ -8613,9 +8620,9 @@ function resumeDuelBackgroundMusicAfterSound() {
 }
 function startDuelBackgroundMusic() {
   duelMusicResumeAfterSound = false;
-  if (!duelMusicEnabled) return;
   const music = document.getElementById("duelBackgroundAudio");
-  setDuelAudioStorageSource(music, DUEL_MUSIC_OBJECT);
+  setDuelAudioStorageSource(music, getDuelThemeMusicObject());
+  if (!duelMusicEnabled) return;
   music.volume = 0.3;
   music.currentTime = 0;
   void music.play().catch(error => console.warn("Battle-Arena-Hintergrundmusik konnte nicht abgespielt werden:", error));
@@ -8867,6 +8874,7 @@ function duelRematch() {
   activeYugiohDuelPlayers.forEach(p => { p.lifePoints = 8000; p.damageReceived = 0; p.lifeHistory = [{ type: "initial", label: "Startwert", from: null, to: 8000, expression: "8000", timestamp: Date.now() }]; });
   duelUndoStack = [];
   prepareDuelSoundEffects();
+  startDuelBackgroundMusic();
   playDuelStartSound();
   renderYugiohDuelArena(); duelShowBanner(`↻ Neues Duell gestartet · ${themeName}`, 2500);
 }

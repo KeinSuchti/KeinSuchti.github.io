@@ -66,9 +66,11 @@ Deck doppelt gezogen.
 Für die Battle-Arena-Audios zuerst
 [`supabase/setup_battle_music_storage.sql`](supabase/setup_battle_music_storage.sql)
 im Supabase SQL Editor ausführen. Anschließend die MP3-Dateien aus `.supabase-assets` in den
-Bucket **battle-music** hochladen und die Dateinamen beibehalten. Die vier gemeinsamen Dateien sind:
-`stronghold-crusader-v1.mp3`, `duel-start-v1.mp3`, `duel-defeat-v1.mp3` und
-`duel-life-points-v1.mp3`. Für Stronghold kommen diese Sounds hinzu:
+Bucket **battle-music** hochladen und die Dateinamen beibehalten. Die Hintergrundmusik wird passend
+zum Duell-Theme ausgewählt: `yugioh-duel-background-v1.mp3` für Yu-Gi-Oh! und
+`stronghold-crusader-v1.mp3` für Stronghold Crusader. Die gemeinsamen Yu-Gi-Oh!-Sounds sind
+`duel-start-v1.mp3`, `duel-defeat-v1.mp3` und `duel-life-points-v1.mp3`. Für Stronghold kommen diese
+Sounds hinzu:
 
 - Duellstart: `stronghold-duel-start-1-v1.mp3` bis `stronghold-duel-start-5-v1.mp3`
 - Niederlage: `stronghold-duel-defeat-1-v1.mp3`, `stronghold-duel-defeat-2-v1.mp3`
@@ -90,6 +92,7 @@ Storage/CDN ausgeliefert werden können; anonyme Uploads werden nicht freigegebe
 Beispiel für einen Upload aus PowerShell:
 
 ```powershell
+supabase storage cp --experimental --remote --cache-control "max-age=31536000" --content-type audio/mpeg .supabase-assets\yugioh-duel-background-v1.mp3 ss:///battle-music/yugioh-duel-background-v1.mp3
 supabase storage cp --experimental --remote --cache-control "max-age=31536000" --content-type audio/mpeg .supabase-assets\duel-start-v1.mp3 ss:///battle-music/duel-start-v1.mp3
 ```
 
