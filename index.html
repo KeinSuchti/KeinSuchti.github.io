@@ -1612,9 +1612,91 @@ input[type="checkbox"] {
   background:linear-gradient(135deg,rgba(37,141,141,.86),rgba(71,101,202,.86));
 }
 
+.yugioh-manual-assignment-box {
+  width: min(620px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-pop);
+}
+
+.yugioh-manual-assignment-box h3 {
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.yugioh-manual-assignment-hint {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.yugioh-manual-assignment-rows {
+  display: grid;
+  gap: 10px;
+}
+
+.yugioh-manual-assignment-row {
+  display: grid;
+  grid-template-columns: minmax(100px, .7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.yugioh-manual-assignment-row label {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.yugioh-manual-assignment-row select {
+  width: 100%;
+  min-width: 0;
+}
+
+.yugioh-manual-assignment-status {
+  min-height: 1.4em;
+  margin: 10px 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.yugioh-manual-assignment-status.is-error {
+  color: var(--danger, #e06c75);
+}
+
+.yugioh-manual-assignment-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.yugioh-manual-assignment-actions button {
+  min-width: 0;
+  margin: 0;
+}
+
+.yugioh-manual-assignment-actions button:first-child {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
 @media (max-width: 650px) {
   .assignment-popup-actions {
     grid-template-columns:1fr 1fr;
+  }
+
+  .yugioh-manual-assignment-box {
+    padding: 18px 14px;
   }
 }
 
@@ -6402,7 +6484,8 @@ body.app-scene .skip-link:focus{left:12px}
 
         <div id="yugiohPlayerInputs" class="yugioh-player-grid"></div>
 
-        <button onclick="assignRandomYugiohDecks()">🎲 Decks zufällig zuteilen</button>
+        <button type="button" onclick="assignRandomYugiohDecks()">🎲 Decks zufällig zuteilen</button>
+        <button type="button" class="yugioh-manual-assignment-button" onclick="openManualYugiohAssignment()">🃏 Decks manuell zuteilen</button>
 
         <div id="yugiohAssignmentResults" class="yugioh-assignment-results"></div>
       </details>
@@ -6846,6 +6929,19 @@ body.app-scene .skip-link:focus{left:12px}
   </div>
 </div>
 
+<div id="yugiohManualAssignmentOverlay" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="yugiohManualAssignmentTitle" style="display:none;" onclick="closeManualYugiohAssignmentOnOverlay(event)">
+  <div class="yugioh-manual-assignment-box">
+    <h3 id="yugiohManualAssignmentTitle">🃏 Decks manuell zuteilen</h3>
+    <p class="yugioh-manual-assignment-hint">Wähle für jeden Spieler ein eigenes Deck aus.</p>
+    <div id="yugiohManualAssignmentRows" class="yugioh-manual-assignment-rows"></div>
+    <p id="yugiohManualAssignmentStatus" class="yugioh-manual-assignment-status" role="status" aria-live="polite"></p>
+    <div class="yugioh-manual-assignment-actions">
+      <button type="button" onclick="closeManualYugiohAssignment()">Abbrechen</button>
+      <button type="button" onclick="confirmManualYugiohAssignment()">Decks zuteilen</button>
+    </div>
+  </div>
+</div>
+
 <div id="duelFxOverlay" class="duel-fx" role="dialog" aria-modal="true" aria-label="Wurf-Ergebnis" onclick="duelFxClose()"></div>
 <audio id="duelBackgroundAudio" preload="none" loop></audio>
 <audio id="duelStartAudio" preload="none"></audio>
@@ -7028,6 +7124,9 @@ const yugiohPlayerInputs = document.getElementById("yugiohPlayerInputs");
 const yugiohAssignmentResults = document.getElementById("yugiohAssignmentResults");
 const yugiohAssignmentPopup = document.getElementById("yugiohAssignmentPopup");
 const yugiohAssignmentPopupResults = document.getElementById("yugiohAssignmentPopupResults");
+const yugiohManualAssignmentOverlay = document.getElementById("yugiohManualAssignmentOverlay");
+const yugiohManualAssignmentRows = document.getElementById("yugiohManualAssignmentRows");
+const yugiohManualAssignmentStatus = document.getElementById("yugiohManualAssignmentStatus");
 const yugiohDuelOverlay = document.getElementById("yugiohDuelOverlay");
 const yugiohDuelArena = document.getElementById("yugiohDuelArena");
 const yugiohCalculatorOverlay = document.getElementById("yugiohCalculatorOverlay");
@@ -8093,6 +8192,101 @@ function showYugiohAssignmentPopup(assignments) {
   });
 
   yugiohAssignmentPopup.style.display = "flex";
+}
+
+function openManualYugiohAssignment() {
+  renderYugiohPlayerInputs();
+  const players = getYugiohPlayerNames();
+  const availableDecks = getFilteredYugiohDecks();
+  const previousDeckIds = activeYugiohAssignments.map(assignment => String(assignment.deck?.id ?? ""));
+  yugiohManualAssignmentRows.replaceChildren();
+  yugiohManualAssignmentStatus.textContent = availableDecks.length < players.length
+    ? `Für ${players.length} Spieler werden mindestens ${players.length} verfügbare Decks benötigt. Aktuell verfügbar: ${availableDecks.length}.`
+    : "";
+  yugiohManualAssignmentStatus.classList.remove("is-error");
+
+  players.forEach((playerName, index) => {
+    const row = document.createElement("div");
+    row.className = "yugioh-manual-assignment-row";
+    const label = document.createElement("label");
+    const selectId = `yugiohManualDeck${index}`;
+    label.htmlFor = selectId;
+    label.textContent = playerName;
+    const select = document.createElement("select");
+    select.id = selectId;
+    select.dataset.playerIndex = String(index);
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Deck auswählen";
+    select.appendChild(placeholder);
+
+    availableDecks.forEach(deck => {
+      const option = document.createElement("option");
+      option.value = String(deck.id);
+      option.textContent = [deck.theme || "Unbenanntes Deck", deck.owner].filter(Boolean).join(" · ");
+      select.appendChild(option);
+    });
+    const previousDeckId = previousDeckIds[index];
+    if (previousDeckId && availableDecks.some(deck => String(deck.id) === previousDeckId)) {
+      select.value = previousDeckId;
+    }
+    select.addEventListener("change", updateManualYugiohDeckOptions);
+    row.append(label, select);
+    yugiohManualAssignmentRows.appendChild(row);
+  });
+
+  updateManualYugiohDeckOptions();
+  yugiohManualAssignmentOverlay.style.display = "flex";
+  yugiohManualAssignmentRows.querySelector("select")?.focus({ preventScroll: true });
+}
+
+function updateManualYugiohDeckOptions() {
+  const selects = [...yugiohManualAssignmentRows.querySelectorAll("select")];
+  const selectedIds = selects.map(select => select.value).filter(Boolean);
+  selects.forEach(select => {
+    [...select.options].forEach(option => {
+      option.disabled = Boolean(option.value && option.value !== select.value && selectedIds.includes(option.value));
+    });
+  });
+}
+
+function confirmManualYugiohAssignment() {
+  const selects = [...yugiohManualAssignmentRows.querySelectorAll("select")];
+  const deckIds = selects.map(select => select.value);
+  if (deckIds.some(deckId => !deckId)) {
+    yugiohManualAssignmentStatus.textContent = "Bitte wähle für jeden Spieler ein Deck aus.";
+    yugiohManualAssignmentStatus.classList.add("is-error");
+    return;
+  }
+  if (new Set(deckIds).size !== deckIds.length) {
+    yugiohManualAssignmentStatus.textContent = "Jedes Deck kann nur einmal zugeteilt werden.";
+    yugiohManualAssignmentStatus.classList.add("is-error");
+    return;
+  }
+
+  const players = getYugiohPlayerNames();
+  const assignments = deckIds.map((deckId, index) => {
+    const deck = yugiohDecks.find(entry => String(entry.id) === deckId);
+    return deck ? { playerName: players[index], deck } : null;
+  });
+  if (assignments.some(assignment => !assignment)) {
+    yugiohManualAssignmentStatus.textContent = "Ein ausgewähltes Deck ist nicht mehr verfügbar. Bitte öffne die Auswahl erneut.";
+    yugiohManualAssignmentStatus.classList.add("is-error");
+    return;
+  }
+
+  activeYugiohAssignments = assignments;
+  yugiohAssignmentResults.replaceChildren();
+  closeManualYugiohAssignment();
+  showYugiohAssignmentPopup(assignments);
+}
+
+function closeManualYugiohAssignment() {
+  yugiohManualAssignmentOverlay.style.display = "none";
+}
+
+function closeManualYugiohAssignmentOnOverlay(event) {
+  if (event.target === yugiohManualAssignmentOverlay) closeManualYugiohAssignment();
 }
 
 function closeYugiohAssignmentPopup() {
